@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junior Pickleball Level 1 Summer Program - South Towns Tennis & Pickleball Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1F2A56;
+      --green: #97BF53;
+      --dark: #212934;
+      --gray: #F2F3F5;
+      --text: #383838;
+      --white: #ffffff;
+      --radius: 26px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--dark);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      background: var(--white);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 52px;
+      width: auto;
+    }
+
+    .nav-cta {
+      background: var(--green);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover { background: #82a847; transform: translateY(-1px); }
+
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 80px 40px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(151,191,83,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(151,191,83,0.18);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(151,191,83,0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      max-width: 860px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 span { color: var(--green); }
+
+    .hero-sub {
+      font-size: clamp(17px, 2.2vw, 21px);
+      font-weight: 500;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0.88;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--green);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 18px 44px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(151,191,83,0.35);
+    }
+
+    .btn-primary:hover {
+      background: #82a847;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(151,191,83,0.45);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 17px 32px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      letter-spacing: 0.02em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
+
+    .hero-detail-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 32px;
+      justify-content: center;
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .hero-detail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .hero-detail .icon { font-size: 15px; color: var(--green); }
+
+    .section { padding: 72px 40px; }
+    .section-inner { max-width: 1040px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+
+    .section-body {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #555;
+      max-width: 700px;
+    }
+
+    .pain { background: var(--gray); }
+    .pain .section-inner { text-align: center; }
+    .pain .section-body { margin: 0 auto; }
+
+    .pain-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 44px;
+    }
+
+    .pain-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 24px;
+      border: 1.5px solid #e5e7eb;
+    }
+
+    .pain-card .x-icon {
+      width: 40px;
+      height: 40px;
+      background: #fde8e8;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin: 0 auto 16px;
+    }
+
+    .pain-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .pain-card p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.55;
+    }
+
+    .benefits .section-inner { text-align: center; }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .benefit-card {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 40px 28px 36px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(151,191,83,0.1);
+    }
+
+    .benefit-icon {
+      font-size: 36px;
+      margin-bottom: 18px;
+      color: var(--green);
+    }
+
+    .benefit-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--green);
+    }
+
+    .benefit-card p {
+      font-size: 15px;
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+
+    .details { background: var(--gray); }
+
+    .details-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .details-list {
+      list-style: none;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .details-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .details-list .check {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 13px;
+      margin-top: 1px;
+    }
+
+    .details-list strong { font-weight: 700; color: var(--navy); }
+
+    .session-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .session-card {
+      background: var(--navy);
+      border-radius: 24px;
+      padding: 32px 28px;
+      color: var(--white);
+      box-shadow: 0 18px 40px rgba(31, 42, 86, 0.14);
+    }
+
+    .session-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .session-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .session-price {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .session-date {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .session-meta {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .session-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .session-meta-item i {
+      width: 18px;
+      color: var(--green);
+      text-align: center;
+    }
+
+    .session-note {
+      margin-top: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.62);
+    }
+
+    .program-box {
+      background: var(--white);
+      border-radius: 18px;
+      border: 1.5px solid #e5e7eb;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .program-box h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .program-box ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .program-box li {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #596273;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .program-box li i {
+      color: var(--green);
+      margin-top: 3px;
+    }
+
+    .social-proof { background: var(--white); text-align: center; }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 40px;
+      justify-content: center;
+      margin-top: 36px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .trust-item .t-icon {
+      font-size: 18px;
+      color: var(--green);
+      width: 20px;
+      text-align: center;
+    }
+
+    .faq { background: var(--gray); }
+    .faq .section-inner { max-width: 720px; }
+
+    .faq-list {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 22px 24px;
+      border: 1.5px solid #e5e7eb;
+    }
+
+    .faq-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .faq-item p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .final-cta {
+      background: var(--navy);
+      text-align: center;
+      padding: 80px 40px;
+      color: var(--white);
+    }
+
+    .final-cta .section-label { color: var(--green); margin-bottom: 16px; }
+
+    .final-cta h2 {
+      font-size: clamp(28px, 4.5vw, 48px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .final-cta h2 span { color: var(--green); }
+
+    .final-cta p {
+      font-size: 17px;
+      font-weight: 500;
+      opacity: 0.8;
+      max-width: 560px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    .final-cta .btn-primary { font-size: 17px; padding: 20px 52px; }
+
+    .final-cta-sub {
+      margin-top: 18px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 32px 40px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.8;
+    }
+
+    footer img {
+      height: 40px;
+      margin-bottom: 14px;
+      filter: brightness(0) invert(1);
+      opacity: 0.7;
+    }
+
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    footer a:hover { color: var(--green); }
+
+    @media (max-width: 768px) {
+      .nav { padding: 14px 20px; }
+      .hero { padding: 60px 24px 56px; }
+      .section { padding: 56px 24px; }
+      .details-layout { grid-template-columns: 1fr; }
+      .final-cta { padding: 60px 24px; }
+      footer { padding: 28px 24px; }
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 { font-size: 34px; }
+      .btn-primary { font-size: 15px; padding: 16px 32px; }
+      .session-top { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar"><i class="fa-solid fa-sun"></i> Junior Summer Pickleball - Session 1 Starts June 29</div>
+
+  <nav class="nav">
+    <a href="https://www.wnytennis.com" class="nav-logo" target="_blank" rel="noopener">
+      <img src="https://wnytennis.com/wp-content/uploads/sites/259/2023/09/logo2-80.png" alt="South Towns Tennis & Pickleball Club" />
+    </a>
+    <a href="https://sttc.clubautomation.com/calendar/event-info?id=140854&style=0&isFrame=0" class="nav-cta">Save a Summer Spot</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">South Towns Tennis &amp; Pickleball Club</div>
+    <h1>Don't Let Summer Turn Into <span>Screen Time</span></h1>
+    <p class="hero-sub">Looking for something active, social, and productive for your child this summer? This is it.</p>
+    <div class="hero-cta-group">
+      <a href="https://sttc.clubautomation.com/calendar/event-info?id=140854&style=0&isFrame=0" class="btn-primary">Reserve a Spot - $125</a>
+      <a href="#details" class="btn-secondary">See Summer Sessions</a>
+    </div>
+    <div class="hero-detail-bar">
+      <div class="hero-detail"><span class="icon"><i class="fa-regular fa-clock"></i></span> Tuesdays &amp; Thursdays - 10:00-11:30 AM</div>
+      <div class="hero-detail"><span class="icon"><i class="fa-regular fa-calendar"></i></span> June 29 - August 23</div>
+      <div class="hero-detail"><span class="icon"><i class="fa-solid fa-child-reaching"></i></span> Junior Level 1 Beginners</div>
+      <div class="hero-detail"><span class="icon"><i class="fa-solid fa-table-tennis-paddle-ball"></i></span> FREE Paddle Included</div>
+    </div>
+  </section>
+
+  <section class="section pain">
+    <div class="section-inner">
+      <p class="section-label">The Program</p>
+      <h2 class="section-title">Designed for kids who are brand new to the game.</h2>
+      <p class="section-body">In just a few weeks, they will build skills, confidence, and friendships in a fun, structured environment.</p>
+      <div class="pain-cards">
+        <div class="pain-card">
+          <div class="x-icon"><i class="fa-solid fa-dumbbell"></i></div>
+          <h3>Real Athletic Skills</h3>
+          <p>Build coordination and real athletic skills.</p>
+        </div>
+        <div class="pain-card">
+          <div class="x-icon"><i class="fa-solid fa-brain"></i></div>
+          <h3>Confidence &amp; Focus</h3>
+          <p>Improve focus, discipline, and confidence.</p>
+        </div>
+        <div class="pain-card">
+          <div class="x-icon"><i class="fa-solid fa-people-group"></i></div>
+          <h3>Friends &amp; Fun</h3>
+          <p>Make friends in a fun, structured environment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section benefits">
+    <div class="section-inner">
+      <p class="section-label">Why It Works</p>
+      <h2 class="section-title">No experience needed. Just show up.</h2>
+      <p class="section-body" style="margin: 0 auto;">We will guide them from the ground up.</p>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fa-solid fa-table-tennis-paddle-ball"></i></div>
+          <h3>FREE Paddle</h3>
+          <p>Get a FREE paddle to start playing right away.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fa-solid fa-child-reaching"></i></div>
+          <h3>Beginner Friendly</h3>
+          <p>Built specifically for kids who are new to the game.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+          <h3>Structured Format</h3>
+          <p>Fun, guided sessions that help kids improve fast.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section details" id="details">
+    <div class="section-inner">
+      <div class="details-layout">
+        <div class="details-info">
+          <p class="section-label">Program Details</p>
+          <h2 class="section-title">Everything you need to know.</h2>
+          <ul class="details-list">
+            <li>
+              <span class="check">+</span>
+              <span><strong>Junior Pickleball Level 1</strong> - built for kids brand new to the game.</span>
+            </li>
+            <li>
+              <span class="check">+</span>
+              <span><strong>No experience needed</strong> - beginners are welcome.</span>
+            </li>
+            <li>
+              <span class="check">+</span>
+              <span><strong>Fun, structured environment</strong> - build skills and confidence.</span>
+            </li>
+            <li>
+              <span class="check">+</span>
+              <span><strong>FREE paddle included</strong> - start playing right away.</span>
+            </li>
+          </ul>
+
+          <div class="program-box">
+            <h3>What they will get</h3>
+            <ul>
+              <li><i class="fa-solid fa-check"></i><span>Build coordination and athletic skills.</span></li>
+              <li><i class="fa-solid fa-check"></i><span>Improve focus, discipline, and confidence.</span></li>
+              <li><i class="fa-solid fa-check"></i><span>Make friends in a structured environment.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="session-stack">
+          <div class="session-card">
+            <div class="session-top">
+              <div class="session-name">Session 1</div>
+              <div class="session-price">$125</div>
+            </div>
+            <div class="session-date">June 29 - July 26</div>
+            <div class="session-meta">
+              <div class="session-meta-item"><i class="fa-regular fa-calendar"></i><span>Tuesdays &amp; Thursdays</span></div>
+              <div class="session-meta-item"><i class="fa-regular fa-clock"></i><span>10:00-11:30 AM</span></div>
+              <div class="session-meta-item"><i class="fa-solid fa-table-tennis-paddle-ball"></i><span>FREE paddle included</span></div>
+            </div>
+          </div>
+
+          <div class="session-card">
+            <div class="session-top">
+              <div class="session-name">Session 2</div>
+              <div class="session-price" aria-hidden="true"></div>
+            </div>
+            <div class="session-date">July 27 - August 23</div>
+            <div class="session-meta">
+              <div class="session-meta-item"><i class="fa-regular fa-calendar"></i><span>Tuesdays &amp; Thursdays</span></div>
+              <div class="session-meta-item"><i class="fa-regular fa-clock"></i><span>10:00-11:30 AM</span></div>
+              <div class="session-meta-item"><i class="fa-solid fa-circle-info"></i><span>Same schedule as Session 1</span></div>
+            </div>
+            <div class="session-note">(Same schedule)</div>
+          </div>
+
+          <a href="https://sttc.clubautomation.com/calendar/event-info?id=140854&style=0&isFrame=0" class="btn-primary" style="text-align: center;">Claim a Spot for Summer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section social-proof">
+    <div class="section-inner">
+      <p class="section-label">Summer Sessions</p>
+      <h2 class="section-title">Choose the session that fits your summer.</h2>
+      <p class="section-body" style="margin: 0 auto;">Same beginner-friendly format. Same weekly schedule.</p>
+      <div class="trust-row">
+        <div class="trust-item"><span class="t-icon"><i class="fa-regular fa-calendar"></i></span> Session 1: June 29 - July 26</div>
+        <div class="trust-item"><span class="t-icon"><i class="fa-regular fa-calendar"></i></span> Session 2: July 27 - August 23</div>
+        <div class="trust-item"><span class="t-icon"><i class="fa-regular fa-clock"></i></span> Tuesdays &amp; Thursdays</div>
+        <div class="trust-item"><span class="t-icon"><i class="fa-solid fa-table-tennis-paddle-ball"></i></span> FREE Paddle Included</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <div class="section-inner">
+      <p class="section-label">Questions</p>
+      <h2 class="section-title">Simple and beginner-friendly.</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h4>Does my child need pickleball experience?</h4>
+          <p>No. This program is for true beginners.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do they need equipment?</h4>
+          <p>No. A FREE paddle is included.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What will they get from it?</h4>
+          <p>Skills, confidence, friends, and a strong start in the game.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <p class="section-label">Ready for Summer?</p>
+    <h2>Give them something <span>active to grow into.</span></h2>
+    <p>No experience needed. Just show up - we will guide them from the ground up.</p>
+    <a href="https://sttc.clubautomation.com/calendar/event-info?id=140854&style=0&isFrame=0" class="btn-primary">Reserve a Spot - $125</a>
+    <p class="final-cta-sub">Junior Pickleball Level 1 | Tuesdays &amp; Thursdays | 10:00-11:30 AM | FREE Paddle Included</p>
+  </section>
+
+  <footer>
+    <img src="https://wnytennis.com/wp-content/uploads/sites/259/2023/09/logo2-80.png" alt="South Towns Tennis & Pickleball Club" />
+    <br />
+    South Towns Tennis &amp; Pickleball Club &nbsp;|&nbsp; <a href="https://www.wnytennis.com" target="_blank" rel="noopener">wnytennis.com</a>
+    <br />
+    &copy; 2026 WNY Tennis. All rights reserved.
+  </footer>
+
+</body>
+</html>
